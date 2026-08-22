@@ -111,6 +111,10 @@ not a keyword search. Searching two or three plausible codes beats guessing one
 … detail 13010-91690661
 ```
 
+The id in that last line is illustrative. Postings expire, so take the target
+from `search` output — `results[].id` or `results[].url`, both of which `detail`
+accepts — rather than reusing the one written here.
+
 ## Output
 
 `--format json` follows the portal-skill contract:

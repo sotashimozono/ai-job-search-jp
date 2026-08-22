@@ -70,6 +70,10 @@ bun run .agents/skills/mamaworks-search/cli/src/cli.ts detail <id|url> [--format
 … detail 37902 --format plain
 ```
 
+The id in that last line is illustrative. Postings expire, so take the target
+from `search` output — `results[].id` or `results[].url`, both of which `detail`
+accepts — rather than reusing the one written here.
+
 ## Notes
 
 **The card class appears twice per posting.** `p-recruit-index__result-box`

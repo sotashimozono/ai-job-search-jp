@@ -116,11 +116,15 @@ a バイトル page. So on this portal `detail` is not a convenience: it is the 
 way to learn how old a posting is or when it closes.
 
 ```
-$ … detail 163085993 --format plain
+$ … detail <id> --format plain
 交通誘導警備、警備員、サービスその他【上野駅】
   サンエス警備保障株式会社 | 14000〜15500 JPY/DAY | PART_TIME | 東京都 台東区
   掲載 2026-08-17 〜 2026-09-07
 ```
+
+That is recorded output, not a command to rerun — the posting behind it closes on
+the date shown. Take the target from `search`, and take `results[].url` rather
+than rebuilding a path from the id, for the reason below.
 
 `unitText` is what separates 日給 15,500 from 時給 15,500 — the listing says so
 in Japanese via `salary[].type`, the detail page in schema.org terms. Neither is

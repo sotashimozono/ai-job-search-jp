@@ -75,6 +75,10 @@ on dates below.
 … detail 5226068 --format plain
 ```
 
+The id in that last line is illustrative. Postings expire, so take the target
+from `search` output — `results[].id` or `results[].url`, both of which `detail`
+accepts — rather than reusing the one written here.
+
 ## Notes
 
 **`--page` works here, and nowhere else in this repository.** `?page=2` returns
