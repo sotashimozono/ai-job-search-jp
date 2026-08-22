@@ -1,0 +1,24 @@
+This repository is a downstream distribution of:
+
+  ai-job-search — https://github.com/MadsLorentzen/ai-job-search
+  Copyright (c) 2026 Mads Lorentzen, MIT License
+
+The framework, the workflow, the CLI contract and the /add-portal layout are
+that project's. LICENSE is unchanged and its copyright notice is retained, as
+the MIT terms require. Changes made here are confined to the Japanese portal
+skills under .agents/skills/, docs/portal-survey.md, and the distribution note
+at the top of README.md.
+
+The HelloWork parameter vocabulary and detail-page field identifiers documented
+in .agents/skills/hellowork-search/url-reference.md were established with
+reference to:
+
+  JO3QMA/Hellowork_scraper — https://github.com/JO3QMA/Hellowork_scraper
+  MIT License
+
+No code from that project is redistributed here; the CLI in this repository is
+an independent TypeScript implementation.
+
+Contributions to the Japanese portal skills:
+
+  Copyright (c) 2026 Sota Shimozono, MIT License
