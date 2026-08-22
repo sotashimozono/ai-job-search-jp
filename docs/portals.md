@@ -101,6 +101,25 @@ right every time it was checked.
   exponential backoff and jitter, and treat 404 as an empty page.
 - Zero runtime dependencies. Tests touch no network.
 
+### Checking them against the live sites
+
+```sh
+bun run tools/smoke_portals.ts            # every portal
+bun run tools/smoke_portals.ts mamaworks  # one of them
+```
+
+Searches each portal, takes the first result, and hands the portal **its own
+url** straight back to `detail`. Run it by hand; it stays out of CI, which is
+upstream's rule for live portal tests and the reason the checked-in suites all
+stub `fetch`.
+
+It covers the one thing a fixture cannot: that a url `search` emits is a url
+`detail` can open. `baitoru-search` once built its links as `/job/<id>/`, which
+404s on that site, and every result carried a dead link — a fixture could not
+catch it, because the fixture gets written from the same wrong assumption as the
+code. It also means a documented example never has to name a posting id that
+will expire.
+
 ## Rejected
 
 Grouped by why. The full reasoning for each is in
