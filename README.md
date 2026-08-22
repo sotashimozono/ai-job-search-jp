@@ -10,7 +10,34 @@
   <a href="https://trendshift.io/repositories/43622?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-43622" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/43622/daily" alt="MadsLorentzen%2Fai-job-search | Trendshift" width="250" height="55"/></a>
 </p>
 
-[![CI](https://github.com/MadsLorentzen/ai-job-search/actions/workflows/ci.yml/badge.svg)](https://github.com/MadsLorentzen/ai-job-search/actions/workflows/ci.yml)
+[![CI](https://github.com/sotashimozono/ai-job-search-jp/actions/workflows/ci.yml/badge.svg)](https://github.com/sotashimozono/ai-job-search-jp/actions/workflows/ci.yml)
+
+> ## 🇯🇵 This is the Japan distribution
+>
+> A downstream distribution of [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search)
+> that ships search skills for **Japanese job portals**. The framework, the
+> workflow and the credit for all of it are upstream's; this fork adds the
+> portals upstream declines to carry, because it takes market-specific boards
+> by policy from nobody.
+>
+> | Portal | Covers |
+> |---|---|
+> | `hellowork-search` | ハローワークインターネットサービス — the public employment service, every employment type nationwide |
+> | `baitoru-search` | バイトル — part-time, 在宅ワーク and 内職, with numeric wages and an explicit 業務委託 flag |
+> | `mamaworks-search` | ママワークス — 在宅 work priced per job (案件単価) rather than per hour |
+> | `japan-dev-search` | japan-dev.com — English-language developer roles in Japan |
+>
+> Each ships `search` and `detail`, has zero runtime dependencies, and emits the
+> framework's own `JobCard` field names so `/scrape` reads them untranslated.
+> Portals investigated and **rejected** are written up in
+> [`docs/portal-survey.md`](docs/portal-survey.md) with the reason and the
+> condition under which to revisit — the recurring finding being that
+> `robots.txt` is not consent: four Japanese boards permit crawling there and
+> prohibit it in their terms.
+>
+> Improvements that are not Japan-specific are sent upstream rather than kept
+> here. Everything below this box is upstream's documentation and applies
+> unchanged.
 
 An AI-powered job application framework built on [Claude Code](https://claude.com/claude-code). Fork it, fill in your profile, and let Claude evaluate job postings, tailor your CV, write cover letters, and prepare you for interviews.
 
@@ -92,7 +119,7 @@ cd ai-job-search
 PowerShell:
 
 ```powershell
-$tools = @("jobbank-search", "jobdanmark-search", "jobindex-search", "jobnet-search", "linkedin-search", "freehire-search")
+$tools = @("hellowork-search", "baitoru-search", "mamaworks-search", "japan-dev-search", "linkedin-search", "freehire-search")
 foreach ($tool in $tools) {
   Push-Location ".agents/skills/$tool/cli"
   bun install
@@ -103,12 +130,14 @@ foreach ($tool in $tools) {
 Bash / zsh / Git Bash:
 
 ```bash
-for tool in jobbank-search jobdanmark-search jobindex-search jobnet-search linkedin-search freehire-search; do
+for tool in hellowork-search baitoru-search mamaworks-search japan-dev-search linkedin-search freehire-search; do
   (cd .agents/skills/$tool/cli && bun install)
 done
 ```
 
-For `linkedin-search` and `freehire-search` the install is optional: both have zero runtime dependencies and run with plain `bun`; `bun install` only pulls TypeScript dev types.
+Every one of these has **zero runtime dependencies** and runs with plain `bun`; `bun install` only pulls TypeScript dev types, so it is optional throughout.
+
+The four Danish portals (`jobindex-search`, `jobnet-search`, `jobbank-search`, `jobdanmark-search`) ship `enabled: false` and are left installed but skipped by `/scrape`. Flip the frontmatter if you want them.
 
 ### 3. Set up your profile
 
