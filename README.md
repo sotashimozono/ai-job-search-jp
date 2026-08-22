@@ -14,39 +14,18 @@
 
 > ## 🇯🇵 This is the Japan distribution
 >
-> A downstream distribution of [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search)
-> that ships search skills for **Japanese job portals**. The framework, the
-> workflow and the credit for all of it are upstream's; this fork adds the
-> portals upstream declines to carry, because it takes market-specific boards
-> by policy from nobody.
+> [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) から fork して日本国内の求人を掲載しているポータルに対応しました。
+> 元のレポジトリで対応していた機能がそのまま利用できます。
 >
-> | Portal | Covers |
+> | Skill | Portal |
 > |---|---|
-> | `hellowork-search` | ハローワークインターネットサービス — the public employment service, every employment type nationwide |
-> | `baitoru-search` | バイトル — part-time, 在宅ワーク and 内職, with numeric wages and an explicit 業務委託 flag |
-> | `mamaworks-search` | ママワークス — 在宅 work priced per job (案件単価) rather than per hour |
-> | `coconala-search` | ココナラの単発の仕事 — one-off jobs a buyer posted with a budget they set themselves |
-> | `japan-dev-search` | japan-dev.com — English-language developer roles in Japan |
+> | `hellowork-search` | [ハローワークインターネットサービス](https://www.hellowork.mhlw.go.jp/) |
+> | `baitoru-search` | [バイトル](https://www.baitoru.com/) |
+> | `mamaworks-search` | [ママワークス](https://mamaworks.jp/) |
+> | `coconala-search` | [ココナラ](https://coconala.com/requests) |
+> | `japan-dev-search` | [Japan Dev](https://japan-dev.com/) |
 >
-> Each ships `search` and `detail`, has zero runtime dependencies, and emits the
-> framework's own `JobCard` field names so `/scrape` reads them untranslated.
->
-> **[`docs/portals.md`](docs/portals.md)** is the reference: what each portal can
-> filter and sort on, which fields it actually publishes, how it quotes pay — no
-> two of them mean the same thing by it — and a one-line reason for every portal
-> looked at and turned down. The full reasoning behind each verdict is logged in
-> [`docs/portal-survey.md`](docs/portal-survey.md).
->
-> Two findings run through all of it. **`robots.txt` is not consent** — most of
-> the boards rejected on terms permit crawling in robots and prohibit it in their
-> terms. And **an official API is not permission either**: Freelancer.com ships
-> an SDK that places bids while its terms forbid automated access "including for
-> the avoidance of doubt access to our API". No skill here applies to anything,
-> because every portal that permits reading blocks its own acting surface.
->
-> Improvements that are not Japan-specific are sent upstream rather than kept
-> here. Everything below this box is upstream's documentation and applies
-> unchanged.
+> [`docs/`](docs/) には対応ポータルおよび規約により非対応となったものなどの情報を残しています。
 
 An AI-powered job application framework built on [Claude Code](https://claude.com/claude-code). Fork it, fill in your profile, and let Claude evaluate job postings, tailor your CV, write cover letters, and prepare you for interviews.
 
