@@ -7,6 +7,10 @@ detail paths, and a JSON API is preferred over HTML parsing.
 Recording the rejections matters as much as the pick. Each one below cost a
 round of investigation; anyone extending this repository can skip them.
 
+This is the log, kept in the order the work happened. For the summary — what
+each supported portal can do, and a one-line reason per rejection — read
+[`portals.md`](portals.md) instead.
+
 ## Selected
 
 ### ハローワークインターネットサービス
@@ -17,7 +21,7 @@ Search is a Struts form POST, but it is **stateless** — a bare POST with the
 screen constants returns HTTP 200 and a full result page, with no cookie jar or
 CSRF token. Covers every 求人区分 and both フルタイム and パート.
 
-Details in [`../skills/hellowork-search/url-reference.md`](../skills/hellowork-search/url-reference.md).
+Details in [`../.agents/skills/hellowork-search/url-reference.md`](../.agents/skills/hellowork-search/url-reference.md).
 
 ## Rejected
 
@@ -400,3 +404,142 @@ Left unbuilt rather than built on an unread clause, the same call as lancers.jp.
 Indeed Japan, doda, マイナビ, リクナビ, Green, Offers, YOUTRUST, Findy — all
 commercial boards with active bot protection and terms that prohibit automated
 access. None were probed.
+
+---
+
+## Fifth round, 2026-08-22 — freelance and per-unit platforms
+
+Eight platforms, one selected. The question driving this round was narrower than
+the earlier ones: which platforms price work **per unit** rather than by the
+hour, since that is the only shape where finishing faster is worth anything.
+
+Freelance boards are per-unit by construction, which made this the obvious place
+to look. It also turned out to be the most restricted category surveyed.
+
+### Selected: ココナラ — `coconala.com/requests`
+
+The 単発の仕事 listing: one-off jobs a buyer has posted with a budget **they set
+themselves**. Every other portal in this repository reports what an employer is
+offering; here the amount is attached to a specific piece of work by the person
+who wants it done.
+
+`robots.txt` permits the public listing and the category paths, and blocks
+exactly the acting surface — `/login`, `/mypage`, `/register?`,
+`/services/add`. The terms carry no clause on scraping, crawling or automated
+collection across `terms_user`, `terms_provider` and `guide_rule`, roughly
+580,000 characters between them. The only automation clause found anywhere is
+one forbidding devices that **automatically respond** to a seller's service,
+which is about buyers botting sellers, not about reading listings.
+
+Both filters were verified by comparing result sets, since counts prove nothing
+when every page returns 40 cards:
+
+| Check | Result |
+|---|---|
+| `/requests/categories/220` vs `/requests` | 1 shared id out of 40 |
+| `/requests/categories/11` vs `/requests` | 0 shared ids out of 40 |
+| `/requests?page=2` vs page 1 | 0 shared ids out of 40 |
+| `/requests/categories/427` card categories | 40/40 report 資料・企画書作成 |
+
+`?page=` working makes coconala the only portal in this repository that can
+page. `/requests/2` is a 404; the parameter is the form that exists, and robots
+does not disallow it.
+
+Built as `coconala-search`. Notes on the markup, including the three traps that
+were shipped wrong before being fixed, are in the skill's `url-reference.md`.
+
+### Rejected on terms: SOKUDAN — `sokudan.work`
+
+`robots.txt` disallows one path (`/users/auth/`) and nothing else — among the
+most permissive files in this whole survey. The terms are the opposite:
+
+> 本人の同意を得ることなく又は詐欺的な手段（いわゆるフィッシング、**スクレイピング、クローリング**及びこれに類する手段を含みます。）により他の会員の会員登録情報又は**本サービスに関する情報**を取得する行為
+
+Scraping and crawling are named as 詐欺的な手段, and the object — 本サービスに関する情報 —
+is broad enough to reach a job listing. That is a prohibition.
+
+### Rejected on terms: ランサーズ — `www.lancers.jp`
+
+First read as a grey area, then read again properly. Art. 31(1)(15):
+
+> 本サイト又は本サイトの一部（コンテンツ・**情報**・機能・システム・プログラム等）を使用・転用・転売・**複製**・送信・翻訳・翻案などして、**いかなる手法であるかにかかわらず**、商業・営業目的の活動、営利を目的とした利用及びその準備を目的とした利用をすること、**その他本サイトの二次利用や複製行為**。**但し、ランサーズディレクションパートナーによりパートナーの利用は、この限りではありません。**
+
+Two things settle it. The final limb — その他本サイトの二次利用や複製行為 — carries
+no purpose qualifier, so it stands alone and a CLI that reproduces listing
+content locally is squarely inside it. And the proviso carves out a *named
+licensed class*; an exception written for one group implies everyone else is
+covered. Not vague, just unfavourable.
+
+`robots.txt` restricts three paths and says nothing about login or proposals.
+Another case where robots is the more permissive document.
+
+### Rejected: Workship — `goworkship.com`
+
+`robots.txt` disallows `/social-auth/` alone, and the terms at `/guide` contain
+no scraping, crawling, robot or automated-access clause — materially weaker than
+either of the two above. Art. 8 does forbid 本サービスのネットワークまたはシステム等に
+過度な負荷をかける行為 and 本サービスの他の利用者の情報の収集, the second of which
+would need care.
+
+None of that mattered: `/job` and `/jobs` both redirect to a login page. There is
+no public listing surface to read.
+
+### Rejected on terms: ITプロパートナーズ — `itpropartners.com`
+
+Public listings — `/job` returns a real page with about 27,500 characters of
+listing text — and `robots.txt` blocks only the parameter forms `/hr*?*` and
+`/job*?*`, leaving the path form open. The terms at `/rule` contain no scraping
+or automated-access clause anywhere in their 5,682 characters.
+
+Rejected on art. 6 instead, which bites in a different place from every other
+portal here:
+
+> ２：ユーザー又はその関係者は、本サービスと**同種又は類似のサービスの提供**又はその準備行為をしてはなりません。
+> ３：ユーザー又はその関係者は、本サービスを通じて得た情報を、**本サービスを利用する以外の目的で使用**してはならず、第三者に提供してはなりません。
+
+Reading listings to apply through ITプロパートナーズ is 本サービスを利用する.
+Publishing a portal-search skill for it in a public distribution is closer to
+6-2's 同種又は類似のサービスの提供 — and this repository is exactly a public
+distribution. The clause constrains shipping the tool, not using the site.
+
+Worth noting for anyone re-checking: the 利用規約 link is in the footer of
+`/job`, not of the homepage. A first pass over the homepage concluded there were
+no user terms at all, which was wrong.
+
+### Not resolved: 複業クラウド — `talent.aw-anotherworks.com`
+
+A single-page app. It returns the same 18,510-byte shell for every path
+including ones that do not exist, so `/terms`, `/rule` and `/terms_of_service`
+all "succeed" with no terms in them. The homepage HTML carries no links at all.
+Unreachable without executing JavaScript; not built, because the terms could not
+be read.
+
+### Not probed: the agent-type platforms
+
+レバテックフリーランス, Midworks, クラウドテック. These are エージェント型 — a human
+consultant brokers between you and the client, and the public listings are 参考
+案件 rather than something you apply to directly. A search skill adds little when
+the next step is a phone call with an agent. Revisit only if one of them opens a
+self-serve application path.
+
+### What this round established
+
+**An official API is not permission.** Two cases, both outside Japan but both
+load-bearing for how to read this category:
+
+- **Freelancer.com** ships an official SDK — `freelancer/freelancer-sdk-python`
+  — whose `place_project_bid()` posts to `/api/projects/0.1/bids/`. Its terms
+  §33: *"You agree that you will not use any robot, spider, scraper or other
+  automated means to access the Website via any means, **including for the
+  avoidance of doubt access to our API**, for any purpose without our express
+  written permission."* The API exists and using it programmatically still
+  requires written permission.
+- **Upwork's** public API covers search, profile data and messaging, and
+  deliberately omits proposal submission. Their stated reason is that an open
+  apply endpoint invites mass-application bots.
+
+**No platform permits automated applying.** Every one that permits reading blocks
+its own acting surface. This is not an accident of configuration; it is the same
+line drawn independently by every operator. So the tooling here stops at the
+point of submission, on purpose — the pipeline can find, filter, rank and draft,
+and a human registers and sends.
