@@ -9,6 +9,30 @@ describe("listing paths", () => {
     // tutor is the one occupation here that is not office work, and the only
     // one that pays above a university TA for the same faculty.
     expect(buildPath({ prefecture: "tokyo", occupation: "tutor" })).toBe("/kanto/jlist/tokyo/tutor/")
+  })
+
+  /*
+   * The vocabulary is a record of what has been checked, not a gate. バイトル
+   * serves sales, extra, eventstaff, service and food too; gating on the list
+   * meant this CLI could not reach paths the site plainly has, and finding
+   * `tutor` required bypassing the tool. A segment that does not exist 404s and
+   * search reports NOT_FOUND — a fact about the portal, where "unknown
+   * occupation" was only ever a statement about us.
+   */
+  test("accepts a segment that is not in the vocabulary", () => {
+    expect(buildPath({ prefecture: "tokyo", occupation: "eventstaff" })).toBe("/kanto/jlist/tokyo/eventstaff/")
+    expect(buildPath({ prefecture: "tokyo", occupation: "extra" })).toBe("/kanto/jlist/tokyo/extra/")
+  })
+
+  test("still rejects something that is not a path segment", () => {
+    const exit = process.exit
+    process.exit = ((code: number) => { throw new Error(`exit ${code}`) }) as never
+    try {
+      expect(() => buildPath({ prefecture: "tokyo", occupation: "データ入力" })).toThrow("exit 1")
+      expect(() => buildPath({ prefecture: "tokyo", occupation: "../admin" })).toThrow("exit 1")
+    } finally {
+      process.exit = exit
+    }
     expect(buildPath({ prefecture: "tokyo", occupation: "dataentry", condition: "remote" }))
       .toBe("/kanto/jlist/tokyo/dataentry/mrt53/")
   })

@@ -18,15 +18,31 @@ const IRREGULAR: Record<string, string> = {
   relocation: "japan-jobs-relocation",
 }
 
+/**
+ * Shape, not membership.
+ *
+ * CATEGORIES is the subset checked against a live listing, not the set the site
+ * offers, and the URL is derived from the name rather than looked up — so an
+ * unlisted category composes exactly the way a listed one does. Gating on the
+ * list would leave this CLI unable to reach a path the site plainly has, and
+ * would report "we have not heard of it" as though it were a fact about Japan
+ * Dev.
+ *
+ * A category that does not exist 404s, getPage returns "", and search reports
+ * NOT_FOUND against the real path.
+ */
 export function categoryPath(category: string | undefined): string {
   if (!category) return "/jobs"
   const irregular = IRREGULAR[category]
   if (irregular) return `/${irregular}`
-  if ((CATEGORIES as readonly string[]).includes(category)) return `/${category}-jobs-in-japan`
-  return writeError(
-    `unknown category "${category}"; expected one of ${[...CATEGORIES, ...Object.keys(IRREGULAR)].join(", ")}`,
-    "BAD_CATEGORY",
-  )
+  if (!/^[a-z0-9-]+$/.test(category)) {
+    writeError(
+      `"${category}" is not a path segment; expected lowercase letters, digits and hyphens. ` +
+        `Segments verified so far: ${[...CATEGORIES, ...Object.keys(IRREGULAR)].join(", ")}`,
+      "BAD_CATEGORY",
+    )
+  }
+  return `/${category}-jobs-in-japan`
 }
 
 export function parseCards(html: string): JobResult[] {

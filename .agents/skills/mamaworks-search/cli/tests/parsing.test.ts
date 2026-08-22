@@ -105,6 +105,24 @@ describe("categories", () => {
     expect(categoryPath("data-entry")).toBe("/jobs/data-entry")
     expect(categoryPath(undefined)).toBe("/jobs")
   })
+
+  // The list is a record of what has been checked, not a gate: a category the
+  // portal has and this CLI has not seen still composes. One that does not
+  // exist 404s and search reports NOT_FOUND against the real path.
+  test("accepts a category that is not in the vocabulary", () => {
+    expect(categoryPath("translation")).toBe("/jobs/translation")
+  })
+
+  test("still rejects something that is not a path segment", () => {
+    const exit = process.exit
+    process.exit = ((code: number) => { throw new Error(`exit ${code}`) }) as never
+    try {
+      expect(() => categoryPath("データ入力")).toThrow("exit 1")
+      expect(() => categoryPath("../admin")).toThrow("exit 1")
+    } finally {
+      process.exit = exit
+    }
+  })
 })
 
 describe("client-side query", () => {
