@@ -6,13 +6,27 @@ export const CATEGORIES = [
   "engineering", "sales-marketing", "on-site", "other",
 ] as const
 
+/**
+ * Shape, not membership.
+ *
+ * CATEGORIES is the subset checked against a live listing, not the set the
+ * portal offers. Gating on the list would leave this CLI unable to reach a path
+ * the site plainly has, and would report "we have not heard of it" as though it
+ * were a fact about mamaworks.
+ *
+ * A category that does not exist 404s, getPage returns "", and search reports
+ * NOT_FOUND against the real path.
+ */
 export function categoryPath(category: string | undefined): string {
   if (!category) return "/jobs"
-  if ((CATEGORIES as readonly string[]).includes(category)) return `/jobs/${category}`
-  return writeError(
-    `unknown category "${category}"; expected one of ${CATEGORIES.join(", ")}`,
-    "BAD_CATEGORY",
-  )
+  if (!/^[a-z0-9-]+$/.test(category)) {
+    writeError(
+      `"${category}" is not a path segment; expected lowercase letters, digits and hyphens. ` +
+        `Segments verified so far: ${CATEGORIES.join(", ")}`,
+      "BAD_CATEGORY",
+    )
+  }
+  return `/jobs/${category}`
 }
 
 /** Read a schema.org microdata property out of one card. */

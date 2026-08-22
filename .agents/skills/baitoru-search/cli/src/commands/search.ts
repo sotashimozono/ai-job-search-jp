@@ -24,18 +24,22 @@ const PREFECTURE_JA: Record<string, string> = {
   千葉: "chiba", 兵庫: "hyogo", 北海道: "hokkaido", 福岡: "fukuoka", 京都: "kyoto",
 }
 
-/** Occupation path segments in the clerical family. */
 /**
- * Occupation path segments, each confirmed against a live listing.
+ * Occupation path segments checked against a live listing.
+ *
+ * **A vocabulary, not an allowlist.** `--occupation` accepts any segment; these
+ * are the ones known to resolve, and they are what `--help` prints and what an
+ * error message cites. The portal serves many more — sales, extra, eventstaff,
+ * service, food among them.
  *
  * Mostly office and clerical work, which is what this skill was built for. The
  * outlier is `tutor`: teaching pays 時給1,450〜4,050 here against 1,450 for a
  * university TA, and it draws on a different faculty than research does, so it
- * is the occupation to reach for when attention rather than time is scarce.
+ * is the segment to reach for when attention rather than time is scarce.
  *
  * `education` also resolves and returns far more — 14,495 against 1,492 in
- * Tokyo — but mixes in childcare, gyms and reception desks. Left out because
- * the extra volume is noise.
+ * Tokyo — but mixes in childcare, gyms and reception desks. Left out of the
+ * vocabulary because the extra volume is noise; pass it directly if you want it.
  */
 export const OCCUPATIONS = [
   "dataentry", "clerk", "office", "officeetc", "emailoperator", "bookkeeping",
@@ -69,9 +73,20 @@ export function buildPath(opts: { prefecture: string; occupation?: string; condi
   const region = REGIONS[pref]
   let path = `/${region}/jlist/${pref}/`
   if (opts.occupation) {
-    if (!(OCCUPATIONS as readonly string[]).includes(opts.occupation)) {
+    // Shape, not membership. OCCUPATIONS is the subset checked against a live
+    // listing, not the set the portal offers — バイトル also serves sales,
+    // extra, eventstaff, service, food and others. Gating on the list meant
+    // this CLI could not reach paths the site plainly has, and finding `tutor`
+    // required bypassing the tool entirely.
+    //
+    // A segment that does not exist 404s, getPage returns "", and search reports
+    // NOT_FOUND against the real path. "The site has no listing here" is a fact
+    // about the portal; "this CLI has not heard of it" was only ever a
+    // statement about us.
+    if (!/^[a-z0-9-]+$/.test(opts.occupation)) {
       writeError(
-        `unknown occupation "${opts.occupation}"; expected one of ${OCCUPATIONS.join(", ")}`,
+        `"${opts.occupation}" is not a path segment; expected lowercase letters, digits and hyphens. ` +
+          `Segments verified so far: ${OCCUPATIONS.join(", ")}`,
         "BAD_OCCUPATION",
       )
     }
