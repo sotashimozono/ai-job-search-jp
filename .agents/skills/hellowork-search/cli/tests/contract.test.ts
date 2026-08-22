@@ -35,6 +35,27 @@ describe("CLI contract", () => {
     expect((parseJSON(run.stderr) as { code: string }).code).toBe("MISSING_ARGUMENT")
   })
 
+  /*
+   * HelloWork's own detail links carry three ampersands:
+   *   …GECA110010.do?screenId=…&action=dispDetailBtn&kJNo=…
+   *
+   * On Windows, spawning "bun" resolves to bun.cmd, and Node refuses to pass an
+   * argument containing a cmd.exe special character to a .cmd file — the
+   * CVE-2024-27980 fix. That threw ERR_INVALID_ARG_VALUE before the process even
+   * started, so a caller could not hand a search result straight to detail. The
+   * helper spawns process.execPath directly now; this pins that it works.
+   *
+   * The flag is bogus on purpose. The assertion is that the CLI ran and parsed
+   * its arguments, not that the URL resolves — that would need the network.
+   */
+  test("an argument containing ampersands reaches the CLI", () => {
+    const url = "https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do"
+      + "?screenId=GECA110010&action=dispDetailBtn&kJNo=1307056822261"
+    const run = runCLI(["detail", url, "--radius", "5"])
+    expect(run.status).toBe(1)
+    expect((parseJSON(run.stderr) as { code: string }).code).toBe("UNKNOWN_FLAG")
+  })
+
   test("every error payload is a single line of {error, code}", () => {
     for (const args of [["browse"], ["detail"], ["search", "--format", "xml"]]) {
       const run = runCLI(args)
