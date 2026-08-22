@@ -47,11 +47,17 @@ describe("job extraction", () => {
 })
 
 describe("client-side query", () => {
+  // date, deadline, description and companyUrl are null on every バイトル search
+  // result — the listing payload carries none of them. They are spelled out
+  // rather than left off so this fixture really is a JobResult, which is what
+  // tsc checks and what `bun test` on its own does not.
   const jobs = [
-    { id: "1", title: "在宅データ入力", company: "A社", location: "東京都", workPlace: null,
-      workTime: null, jobTypes: "データ入力", salary: [], isOutsourcing: true, url: null },
-    { id: "2", title: "会場設営", company: "B社", location: "東京都", workPlace: null,
-      workTime: null, jobTypes: "イベント", salary: [], isOutsourcing: false, url: null },
+    { id: "1", title: "在宅データ入力", company: "A社", companyUrl: null, location: "東京都",
+      workPlace: null, workTime: null, jobTypes: "データ入力", salary: [], isOutsourcing: true,
+      date: null, deadline: null, description: null, url: null },
+    { id: "2", title: "会場設営", company: "B社", companyUrl: null, location: "東京都",
+      workPlace: null, workTime: null, jobTypes: "イベント", salary: [], isOutsourcing: false,
+      date: null, deadline: null, description: null, url: null },
   ]
 
   test("matches across title and job types", () => {
