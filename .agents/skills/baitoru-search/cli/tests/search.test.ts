@@ -6,6 +6,9 @@ describe("listing paths", () => {
   test("builds prefecture, occupation and condition segments", () => {
     expect(buildPath({ prefecture: "tokyo" })).toBe("/kanto/jlist/tokyo/")
     expect(buildPath({ prefecture: "tokyo", occupation: "dataentry" })).toBe("/kanto/jlist/tokyo/dataentry/")
+    // tutor is the one occupation here that is not office work, and the only
+    // one that pays above a university TA for the same faculty.
+    expect(buildPath({ prefecture: "tokyo", occupation: "tutor" })).toBe("/kanto/jlist/tokyo/tutor/")
     expect(buildPath({ prefecture: "tokyo", occupation: "dataentry", condition: "remote" }))
       .toBe("/kanto/jlist/tokyo/dataentry/mrt53/")
   })

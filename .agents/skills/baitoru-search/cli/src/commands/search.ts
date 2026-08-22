@@ -25,11 +25,24 @@ const PREFECTURE_JA: Record<string, string> = {
 }
 
 /** Occupation path segments in the clerical family. */
+/**
+ * Occupation path segments, each confirmed against a live listing.
+ *
+ * Mostly office and clerical work, which is what this skill was built for. The
+ * outlier is `tutor`: teaching pays 時給1,450〜4,050 here against 1,450 for a
+ * university TA, and it draws on a different faculty than research does, so it
+ * is the occupation to reach for when attention rather than time is scarce.
+ *
+ * `education` also resolves and returns far more — 14,495 against 1,492 in
+ * Tokyo — but mixes in childcare, gyms and reception desks. Left out because
+ * the extra volume is noise.
+ */
 export const OCCUPATIONS = [
   "dataentry", "clerk", "office", "officeetc", "emailoperator", "bookkeeping",
   "secretary", "receptionist", "callcenter", "teleapo", "telema",
   "salesadministration", "humanaffairs", "schoolofficework", "marketing",
   "affairsbank", "affairsinsurance", "taxcounsellor", "interpreter", "lightwork",
+  "tutor",
 ] as const
 
 /** Condition segments. Named rather than left as mrt codes. */
