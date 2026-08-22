@@ -23,7 +23,7 @@ Two country-agnostic skills ship from upstream and are left enabled:
 | | hellowork | baitoru | mamaworks | coconala | japan-dev |
 |---|---|---|---|---|---|
 | `search` / `detail` | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Server-side filters | occupation, location, employment type, requirement flags | prefecture, occupation, condition | category | category | category |
+| Server-side filters | occupation, location, employment type, requirement flags | prefecture, occupation (incl. `tutor`), condition | category | category | category |
 | `--query` | client-side | client-side | client-side | client-side | client-side |
 | `--sort` | `date` | — | `date` | `proposals` | `date` |
 | `--page` | — | — | — | ✅ | — |
@@ -120,6 +120,8 @@ permissive than the terms — the single most repeated finding in this survey.
 | SOKUDAN | Names スクレイピング・クローリング as prohibited means of obtaining 本サービスに関する情報 |
 | ランサーズ | Art. 31(1)(15) forbids 二次利用 「いかなる手法であるかにかかわらず」, with a carve-out for its own partner programme — an exception written for a licensed class implies ordinary users are not in it |
 | ITプロパートナーズ | No scraping clause, but art. 6-2 forbids providing 同種又は類似のサービス and 6-3 restricts information obtained through the service to using the service. Bites the distribution, not the reading |
+| タイムチケット | Forbids collection by robot **or by hand** — 「用いると手動によるとを問わず」— without prior written consent |
+| ストアカ | Same clause, same wording |
 
 ### Nothing usable to read
 
@@ -140,6 +142,8 @@ permissive than the terms — the single most repeated finding in this survey.
 | 複業クラウド | Single-page app; returns the same shell for every path, so the terms are unreachable without executing JS |
 | クラウディア, ワークシフト | Terms not located |
 | レバテックフリーランス, Midworks, クラウドテック | Agent-type — a human broker sits between you and the client, so a search skill buys little |
+| カフェトーク, MENTA, マナリンク | No collection clause, but 出品型 or 登録制 — you publish and wait, or register and are matched. There is no listing to search |
+| t-news, 東大家庭教師友の会 | Registration-gated. Recorded anyway for the rate — about 2,500/hour against 1,450 for a TA — and because registering costs the acquisition effort **once** rather than per posting |
 
 ## Two findings that generalise
 

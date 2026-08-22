@@ -543,3 +543,52 @@ its own acting surface. This is not an accident of configuration; it is the same
 line drawn independently by every operator. So the tooling here stops at the
 point of submission, on purpose — the pipeline can find, filter, rank and draft,
 and a human registers and sends.
+
+---
+
+## Sixth round, 2026-08-22 — teaching and tutoring platforms
+
+The criterion changed for this round. Earlier rounds looked for work that was automatable and priced per unit. This one asked a different question: what pays well for *teaching*, on the reasoning that teaching draws on a different faculty than research does and so does not compete with it for the same scarce attention.
+
+Nothing new was built. The round is recorded because reaching the conclusion that no new skill was warranted took the same investigation that building one would have.
+
+### Already covered: バイトル `tutor`
+
+The occupation slug existed and was simply missing from this skill's vocabulary.
+
+| Path | Result |
+|---|---|
+| `/kanto/jlist/tokyo/tutor/` | 1,492 — individual tuition, 時給1,450〜4,050, one online listing at 1,430〜6,930 |
+| `/kanto/jlist/tokyo/education/` | 14,495 — polluted with childcare, gyms, reception desks, cleaning |
+
+`tutor` was added to `OCCUPATIONS`; `education` was not, because the extra volume is noise. `teacher`, `instructor`, `juku` and `cram` all 404.
+
+For reference, a university TA is paid 1,450/hour, which is the *floor* of the `tutor` range.
+
+### Rejected on terms: タイムチケット and ストアカ
+
+Both carry the same clause, and it reaches further than any other in this survey:
+
+> ロボットその他のデータマイニング、データ収集ツールを用いると**手動によるとを問わず**、当社の事前の書面による承諾を得ることなく、本サービス上のコンテンツ又はデータを収集し又は複製する行為
+
+It extends the prohibition to **manual** collection, which no other portal here does. タイムチケット adds a second limb — 本サービス利用以外の目的で、他の会員の情報その他の本サービスに掲載された情報を取得する一切の行為 — and its robots.txt independently disallows `/*?page=`, so the pagination block and the clause agree with each other.
+
+### No clause found, but not built anyway
+
+カフェトーク (tutor terms, 14,603 characters), MENTA and マナリンク carry no collection or automated-access clause. None was built, for a reason that has nothing to do with their terms.
+
+**These are 出品型 or 登録制, and neither has a listing to search.** On a 出品型 platform you publish a course and wait; a search returns other people's listings, which is useful once for pricing and does not justify a CLI anyone has to maintain. On a 登録制 platform the assignments arrive after you register, and the list is behind login.
+
+MENTA's robots disallows most of its search-parameter forms, which points the same way.
+
+### The highest rate found is behind a registration form
+
+t-news (`tnews.jp` — note there is no hyphen; `t-news.jp` fails TLS verification) and 東大家庭教師友の会 are both run by トモノカイ. Neither robots file restricts anything of consequence.
+
+Neither is scrapable, because the listings are gated on registration. They are recorded here for the numbers: the site reports roughly 1,800/hour across its educational listings and about 2,500/hour for 東大家庭教師友の会, against 1,450 for a TA.
+
+### What this round established
+
+**Registration-based platforms invert the acquisition problem.** Every earlier round ended at the same wall: reading can be automated, applying cannot, so acquisition costs fixed human time per engagement and does not scale. A 登録制 platform charges that cost **once** — you register, and matching happens on attributes you already hold.
+
+Where that route exists, a search skill adds nothing, and the right answer to "which tool should I build" is "none". This round is the case where the survey's own method returned that answer.
