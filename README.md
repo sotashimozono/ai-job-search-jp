@@ -30,11 +30,19 @@
 >
 > Each ships `search` and `detail`, has zero runtime dependencies, and emits the
 > framework's own `JobCard` field names so `/scrape` reads them untranslated.
-> Portals investigated and **rejected** are written up in
-> [`docs/portal-survey.md`](docs/portal-survey.md) with the reason and the
-> condition under which to revisit — the recurring finding being that
-> `robots.txt` is not consent: four Japanese boards permit crawling there and
-> prohibit it in their terms.
+>
+> **[`docs/portals.md`](docs/portals.md)** is the reference: what each portal can
+> filter and sort on, which fields it actually publishes, how it quotes pay — no
+> two of them mean the same thing by it — and a one-line reason for every portal
+> looked at and turned down. The full reasoning behind each verdict is logged in
+> [`docs/portal-survey.md`](docs/portal-survey.md).
+>
+> Two findings run through all of it. **`robots.txt` is not consent** — most of
+> the boards rejected on terms permit crawling in robots and prohibit it in their
+> terms. And **an official API is not permission either**: Freelancer.com ships
+> an SDK that places bids while its terms forbid automated access "including for
+> the avoidance of doubt access to our API". No skill here applies to anything,
+> because every portal that permits reading blocks its own acting surface.
 >
 > Improvements that are not Japan-specific are sent upstream rather than kept
 > here. Everything below this box is upstream's documentation and applies
