@@ -15,7 +15,7 @@
 > ## 🇯🇵 This is the Japan distribution
 >
 > [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) から fork して日本国内の求人を掲載しているポータルに対応しました。
-> 元のレポジトリで対応していた機能をそのまま国内ポータルに対応させました。
+> 元のレポジトリで対応していた機能がそのまま利用できます。
 >
 > | Skill | Portal |
 > |---|---|
