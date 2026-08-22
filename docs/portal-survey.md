@@ -548,7 +548,7 @@ and a human registers and sends.
 
 ## Sixth round, 2026-08-22 — teaching and tutoring platforms
 
-The criterion changed for this round. Earlier rounds looked for work that was automatable and priced per unit. This one asked a different question: what pays well for *teaching*, on the reasoning that teaching draws on a different faculty than research does and so does not compete with it for the same scarce attention.
+The criterion changed for this round. Earlier rounds looked for work that was automatable and priced per unit. This one surveyed the platforms carrying teaching and tutoring, which the earlier rounds had not covered.
 
 Nothing new was built. The round is recorded because reaching the conclusion that no new skill was warranted took the same investigation that building one would have.
 
@@ -563,7 +563,7 @@ The occupation slug existed and was simply missing from this skill's vocabulary.
 
 `tutor` was added to `OCCUPATIONS`; `education` was not, because the extra volume is noise. `teacher`, `instructor`, `juku` and `cram` all 404.
 
-For reference, a university TA is paid 1,450/hour, which is the *floor* of the `tutor` range.
+`tutor` carries the widest wage range of any segment checked on this portal.
 
 ### Rejected on terms: タイムチケット and ストアカ
 
@@ -585,7 +585,7 @@ MENTA's robots disallows most of its search-parameter forms, which points the sa
 
 t-news (`tnews.jp` — note there is no hyphen; `t-news.jp` fails TLS verification) and 東大家庭教師友の会 are both run by トモノカイ. Neither robots file restricts anything of consequence.
 
-Neither is scrapable, because the listings are gated on registration. They are recorded here for the numbers: the site reports roughly 1,800/hour across its educational listings and about 2,500/hour for 東大家庭教師友の会, against 1,450 for a TA.
+Neither is scrapable, because the listings are gated on registration. They are recorded here for the rates the operator publishes: roughly 1,800/hour across its educational listings, and about 2,500/hour for 東大家庭教師友の会.
 
 ### What this round established
 
