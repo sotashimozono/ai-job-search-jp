@@ -25,6 +25,7 @@
 > | `hellowork-search` | ハローワークインターネットサービス — the public employment service, every employment type nationwide |
 > | `baitoru-search` | バイトル — part-time, 在宅ワーク and 内職, with numeric wages and an explicit 業務委託 flag |
 > | `mamaworks-search` | ママワークス — 在宅 work priced per job (案件単価) rather than per hour |
+> | `coconala-search` | ココナラの単発の仕事 — one-off jobs a buyer posted with a budget they set themselves |
 > | `japan-dev-search` | japan-dev.com — English-language developer roles in Japan |
 >
 > Each ships `search` and `detail`, has zero runtime dependencies, and emits the
@@ -119,7 +120,7 @@ cd ai-job-search
 PowerShell:
 
 ```powershell
-$tools = @("hellowork-search", "baitoru-search", "mamaworks-search", "japan-dev-search", "linkedin-search", "freehire-search")
+$tools = @("hellowork-search", "baitoru-search", "mamaworks-search", "coconala-search", "japan-dev-search", "linkedin-search", "freehire-search")
 foreach ($tool in $tools) {
   Push-Location ".agents/skills/$tool/cli"
   bun install
@@ -130,7 +131,7 @@ foreach ($tool in $tools) {
 Bash / zsh / Git Bash:
 
 ```bash
-for tool in hellowork-search baitoru-search mamaworks-search japan-dev-search linkedin-search freehire-search; do
+for tool in hellowork-search baitoru-search mamaworks-search coconala-search japan-dev-search linkedin-search freehire-search; do
   (cd .agents/skills/$tool/cli && bun install)
 done
 ```

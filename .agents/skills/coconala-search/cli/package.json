@@ -1,0 +1,17 @@
+{
+  "name": "coconala-search-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Search ココナラの単発の仕事, one-off remote work in Japan priced by the buyer. Zero runtime dependencies.",
+  "scripts": {
+    "search": "bun run src/cli.ts search",
+    "detail": "bun run src/cli.ts detail",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "^5.4.0"
+  }
+}
