@@ -143,7 +143,7 @@ permissive than the terms — the single most repeated finding in this survey.
 | クラウディア, ワークシフト | Terms not located |
 | レバテックフリーランス, Midworks, クラウドテック | Agent-type — a human broker sits between you and the client, so a search skill buys little |
 | カフェトーク, MENTA, マナリンク | No collection clause, but 出品型 or 登録制 — you publish and wait, or register and are matched. There is no listing to search |
-| t-news, 東大家庭教師友の会 | Registration-gated. Recorded anyway for the rate — about 2,500/hour against 1,450 for a TA — and because registering costs the acquisition effort **once** rather than per posting |
+| t-news, 東大家庭教師友の会 | Registration-gated, so there is nothing to read. Recorded anyway because registering costs the acquisition effort **once** rather than per posting — the only route surveyed that does |
 
 ## Two findings that generalise
 

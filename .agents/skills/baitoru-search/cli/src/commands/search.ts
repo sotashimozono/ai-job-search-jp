@@ -32,10 +32,9 @@ const PREFECTURE_JA: Record<string, string> = {
  * error message cites. The portal serves many more — sales, extra, eventstaff,
  * service, food among them.
  *
- * Mostly office and clerical work, which is what this skill was built for. The
- * outlier is `tutor`: teaching pays 時給1,450〜4,050 here against 1,450 for a
- * university TA, and it draws on a different faculty than research does, so it
- * is the segment to reach for when attention rather than time is scarce.
+ * Mostly office and clerical work, which is what this skill was built for.
+ * `tutor` is the outlier and carries the widest wage range on the portal —
+ * 時給1,450〜4,050 in Tokyo, with one online listing at 1,430〜6,930.
  *
  * `education` also resolves and returns far more — 14,495 against 1,492 in
  * Tokyo — but mixes in childcare, gyms and reception desks. Left out of the
