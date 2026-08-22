@@ -14,9 +14,8 @@
 
 > ## 🇯🇵 This is the Japan distribution
 >
-> [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search)
-> から fork して日本国内の求人を掲載しているポータルに対応しました。元のレポジトリ
-> で対応していた機能をそのまま国内ポータルに対応させました。
+> [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search) から fork して日本国内の求人を掲載しているポータルに対応しました。
+> 元のレポジトリで対応していた機能をそのまま国内ポータルに対応させました。
 >
 > | Skill | Portal |
 > |---|---|
@@ -26,8 +25,7 @@
 > | `coconala-search` | [ココナラ](https://coconala.com/requests) |
 > | `japan-dev-search` | [Japan Dev](https://japan-dev.com/) |
 >
-> [`docs/`](docs/) に対応しているポータルおよび規約の都合により対応しなかった
-> ポータルの記録を残しております。
+> [`docs/`](docs/) に対応しているポータルおよび規約の都合により対応しなかったポータルの記録を残しております。
 
 An AI-powered job application framework built on [Claude Code](https://claude.com/claude-code). Fork it, fill in your profile, and let Claude evaluate job postings, tailor your CV, write cover letters, and prepare you for interviews.
 
