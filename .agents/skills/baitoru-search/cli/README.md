@@ -11,6 +11,10 @@ bun run src/cli.ts search -p tokyo -o dataentry -c remote --format table
 bun run src/cli.ts detail 163085993
 ```
 
+The id above comes from `search` output and is only there to show the form —
+a posting expires. `bun run ../../../../tools/smoke_portals.ts` composes a live
+one instead.
+
 ## Test
 
 ```sh

@@ -11,6 +11,10 @@ bun run src/cli.ts search -c remote --format table
 bun run src/cli.ts detail /jobs/amptalk/amptalk-sr-software-engineer-ai-product-lg2ani
 ```
 
+The id above comes from `search` output and is only there to show the form —
+a posting expires. `bun run ../../../../tools/smoke_portals.ts` composes a live
+one instead.
+
 ## Test
 
 ```sh

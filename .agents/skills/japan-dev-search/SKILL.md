@@ -82,6 +82,10 @@ handles that.
 … detail /jobs/amptalk/amptalk-sr-software-engineer-ai-product-lg2ani
 ```
 
+The id in that last line is illustrative. Postings expire, so take the target
+from `search` output — `results[].id` or `results[].url`, both of which `detail`
+accepts — rather than reusing the one written here.
+
 ## Notes
 
 **`--category` is the only server-side filter.** The site accepts `?query=` and
