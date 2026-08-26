@@ -1,0 +1,16 @@
+{
+  "name": "jfc-grants-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Search the 助成財団センター (JFC) grant database from the command line. Zero runtime dependencies.",
+  "scripts": {
+    "search": "bun run src/cli.ts search",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "^5.4.0"
+  }
+}
