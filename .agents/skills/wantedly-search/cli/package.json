@@ -1,0 +1,16 @@
+{
+  "name": "wantedly-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Search wantedly.com, Japan's startup job and internship board, from the command line. Zero runtime dependencies.",
+  "scripts": {
+    "search": "bun run src/cli.ts search",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "^5.4.0"
+  }
+}
