@@ -1,0 +1,16 @@
+{
+  "name": "oss-funding-grants-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Search curated lists of open-source funding programmes from the command line. Zero runtime dependencies.",
+  "scripts": {
+    "search": "bun run src/cli.ts search",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.14",
+    "typescript": "^5.4.0"
+  }
+}
