@@ -141,6 +141,7 @@ permissive than the terms — the single most repeated finding in this survey.
 | ITプロパートナーズ | No scraping clause, but art. 6-2 forbids providing 同種又は類似のサービス and 6-3 restricts information obtained through the service to using the service. Bites the distribution, not the reading |
 | タイムチケット | Forbids collection by robot **or by hand** — 「用いると手動によるとを問わず」— without prior written consent |
 | ストアカ | Same clause, same wording |
+| Wantedly | 1.8(10) permits クロール alone, 「当社の robots.txt ファイルに定める範囲においてのみ」, and leaves スクレイピング・データマイニング behind prior consent — a skill does both. 1.8(9) separately forbids 「機械学習モデルまたは AI モデルに取り込む行為」, which is what `/scrape` does |
 
 ### Nothing usable to read
 
@@ -152,7 +153,6 @@ permissive than the terms — the single most repeated finding in this survey.
 | 求人ボックス | Aggregator; the listings belong to the sites it indexes |
 | スタンバイ | Aggregator |
 | GaijinPot Jobs | Volume too low to justify a skill |
-| Wantedly | Prohibits automated access |
 
 ### Not resolved, so not built
 
@@ -167,8 +167,10 @@ permissive than the terms — the single most repeated finding in this survey.
 ## Two findings that generalise
 
 **robots.txt is not consent.** Most of the portals rejected on terms above permit
-crawling in robots and prohibit it in their terms. Read the terms; the robots
-file only tells you what their crawler team thinks.
+crawling in robots and prohibit it in their terms. Wantedly runs the other way —
+its terms delegate a scoped permission *to* robots.txt — and still fails, because
+the delegation covers クロール and not the extraction a skill also performs. Read
+the terms; the robots file only tells you what their crawler team thinks.
 
 **An official API is not permission either.** Freelancer.com ships an official
 SDK with a `place_project_bid` function, and its terms §33 forbid automated

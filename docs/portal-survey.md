@@ -42,31 +42,61 @@ absent from that HTML. The only links present point at `/rd/`, `/jb/` and
 `/api/`, all three of which the same `robots.txt` disallows. There is no
 compliant path to the data. Rejected.
 
-### Wantedly — `www.wantedly.com`
-The closest call, and worth writing down because it looks viable until the last
-step.
+### Rejected on terms: Wantedly — `www.wantedly.com`
 
-`robots.txt` does not disallow `/projects`. The page is server-rendered and
-embeds a complete Apollo GraphQL cache in `__NEXT_DATA__`, including the full
-facet vocabulary:
+The closest call in the first round, carried here on a technical argument, and
+settled later by reading the terms that were never read.
+
+**What works.** `robots.txt` does not disallow `/projects` or `/companies`, and
+names a sitemap index at `www.wantedly.com/sitemaps/sitemap.xml.gz` — a 301 to
+S3, 33 gzipped sitemaps, every `lastmod` regenerated daily. The page is
+server-rendered and embeds a complete Apollo GraphQL cache in `__NEXT_DATA__`,
+as plain JSON inside `<script type="application/json">` rather than an escaped
+attribute, including the full facet vocabulary:
 
 - `hiringTypes`: `newgrad` 新卒 / `internship` 学生インターン / `mid_career` 中途 / `side_job` 副業 / `freelance` フリーランス / `part_time` パートタイム・契約
 - `areas`: `tokyo` / `osaka` / `nagoya` / `kyoto` / `fukuoka` / `sapporo` / `tohoku` / `kanto` / `hokuriku` / `tokai` / `kinki` / `chugoku` / `kyushu`
 - `occupationTypeTrees`: 11 roots, `jp__engineering` through `jp__others`
 - `orders`: `popular` / `recent` / `mixed`
 
-**But the URL query does not reach the server-side render.** Requesting
-`/projects?hiringTypes[]=side_job&keywords[]=Rust` yields a cache key of
-`searchedJobPostsUsingOffset({"input":{"pageNumber":1,"pageSize":10,"searchParameters":null}})`
-— the query string is received and discarded, and the unfiltered default list is
-returned. Only `page=N` takes effect. Filtering happens client-side after
-hydration.
+**What does not, re-verified 2026-08-23 by comparing returned ids and not cache
+keys alone.** The URL query does not reach the server-side render.
 
-That leaves the internal GraphQL gateway as the only route to a filtered
-result, which is a different proposition from reading a public page: it is
-undocumented, unversioned, and outside the spirit of the robots gate even where
-no rule names it. Rejected for now. The facet vocabulary above is recorded so
-the decision can be revisited deliberately rather than re-derived.
+| Request | `searchedJobPostsUsingOffset` input | JobPost ids |
+|---|---|---|
+| `/projects` | `pageNumber:1, pageSize:10, searchParameters:null` | 336353, 1671536, 1148343, 2527772, … |
+| `?hiringTypes[]=side_job` | byte-identical | **identical, all 21** |
+| `?page=2` | `pageNumber:2` | differs; 2390659 and 2477050 appear |
+
+The id comparison matters: a matching cache key alone would not rule out a
+filter applied after the key was written. It was not. `pageSize` also stays at
+10 under `per_page`, `pageSize`, `first` and `limit` alike, so the public
+surface yields an unfiltered ten-at-a-time firehose and nothing else. Filtering
+happens client-side after hydration, which leaves the internal GraphQL gateway
+as the only route to a filtered result.
+
+**Why it is rejected.** 利用規約 1.8 禁止事項 第10項 prohibits, without prior
+consent, 自動化されたシステム（ボット、スクレイパー、スパイダー、AI またはエージェント型
+AI 等を含みます） performing クロール、スクレイピング、データマイニング等 — and then
+carves out ただし、当社の robots.txt ファイルに定める範囲においてのみ、サイトのクロールを
+条件付きで許可します.
+
+That carve-out inverts the Indeed and CrowdWorks pattern, where a permissive
+`robots.txt` is overridden by restrictive terms. Here the terms delegate *to*
+`robots.txt`. They delegate for クロール only: スクレイピング and データマイニング
+stay behind prior consent, and a portal skill does both, fetching pages and
+extracting structured records from them.
+
+第9項 settles the remainder. It prohibits 本サービスもしくはそのコンテンツの全部または
+一部を、機械学習モデルまたは人工知能（AI）モデルの学習に使用する行為、もしくは本サービス
+またはその一部のコンテンツを、機械学習モデルまたは AI モデルに取り込む行為. `/scrape`
+hands posting text to an assistant to evaluate, which is that act. 第10項 names
+エージェント型 AI in its own list of prohibited systems; this repository is the
+thing the clause describes.
+
+Recorded in full so the next reader stops at the terms rather than arriving at
+the GraphQL gateway a second time. Revisit if Wantedly publishes a public API,
+or widens the carve-out past クロール.
 
 ## Second round, 2026-08-22
 
